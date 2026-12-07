@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belt Size Calculator — V-Belt & PK Belt | Realshow</title>
+<meta name="description" content="Free belt size calculator: belt length from pulleys, decode V-belt codes like B52 and PK codes like 6PK1880, and convert Li to Ld for V-belts and PK belts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Belt Size Calculator — V-Belt & PK Belt | Realshow">
+<meta property="og:description" content="Free belt size calculator: belt length from pulleys, decode V-belt codes like B52 and PK codes like 6PK1880, and convert Li to Ld.">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Belt Size Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Realshow Belt","url":"https://chinarealshow.com/"},"description":"Free belt size calculator: belt length from pulleys, decode V-belt codes and PK belt codes, and convert inside length Li to datum length Ld."}
+</script>
+<style>
+  :root{--blue:#0C58A3;--blue2:#0969B6;--deep:#083d6e;--light:#eef6fd;--ink:#14273a;--muted:#5b6b7a;--line:#dbe7f0;--bg:#f2f6fa;--shadow:0 16px 40px rgba(12,88,163,.10)}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .topbar{background:#fff;border-bottom:1px solid var(--line)} .topbar-in{max-width:920px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{font-weight:800;letter-spacing:.14em;font-size:14px;color:var(--blue)} .brand span{color:var(--ink);font-weight:600;letter-spacing:.02em}
+  .badge{background:var(--light);color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  header.hero{background:linear-gradient(135deg,var(--deep) 0%,var(--blue) 48%,var(--blue2) 100%);color:#fff;padding:52px 20px 72px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 48px rgba(255,255,255,.05),0 0 0 96px rgba(255,255,255,.03)}
+  .hero-in{max-width:920px;margin:0 auto;position:relative;z-index:1}
+  header h1{margin:0 0 10px;font-size:clamp(32px,5vw,44px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+  header p{margin:0;opacity:.93;max-width:680px;font-size:17px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 16px;backdrop-filter:blur(4px)}
+  .stat b{display:block;font-size:15px} .stat span{font-size:13px;opacity:.85}
+  main{max-width:920px;margin:-40px auto 0;padding:0 16px 56px;position:relative;z-index:2}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;margin:0 0 18px;box-shadow:var(--shadow)}
+  .tabs button{flex:1;min-width:140px;border:0;background:transparent;padding:11px 12px;border-radius:999px;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--muted)}
+  .tabs button.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 16px rgba(12,88,163,.28)}
+  .card{background:#fff;border:1px solid #e2ecf5;border-radius:20px;padding:28px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}
+  h2{margin:0 0 8px;font-size:22px;letter-spacing:-.01em}
+  label{display:block;font-weight:650;margin:14px 0 6px;font-size:14.5px} input,select{width:100%;padding:12px 14px;border:1px solid #c8d6e2;border-radius:12px;font-size:16px;background:#fff}
+  input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(12,88,163,.15)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px} @media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:22px 18px}}
+  button.calc{margin-top:20px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;width:100%;box-shadow:0 10px 22px rgba(12,88,163,.25)}
+  button.calc:hover{filter:brightness(1.05)}
+  .result{background:linear-gradient(180deg,#f0f7fe,#e8f2fc);border-left:4px solid var(--blue);border-radius:14px;padding:16px 18px;margin-top:18px} .result b{font-size:21px;color:var(--blue)}
+  .note{color:var(--muted);font-size:14px} .formula{font-size:15px;background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  table{width:100%;border-collapse:collapse;font-size:15px} th,td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)} th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--light)} tr:hover td{background:#f7fafc}
+  footer{max-width:920px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13.5px;text-align:center} footer hr{border:0;border-top:1px solid var(--line);margin:0 0 18px} a{color:var(--blue)}
+  .hidden{display:none} code{background:#eef2f6;padding:2px 6px;border-radius:6px}
+  .check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px} .check input{width:auto}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><div class="brand">REALSHOW <span>Belt · Since 2000</span></div><div class="badge">Free tool · No sign-up</div></div></div>
+<header class="hero"><div class="hero-in">
+  <h1>Belt Size Calculator</h1>
+  <p>Calculate open-belt length from pulleys, decode a belt code, or convert Li ↔ Ld — for V-belts (Z, A, B, C, D, E) and PK multi-ribbed belts.</p>
+  <div class="stats">
+    <div class="stat"><b>3 calculators in one</b><span>Length · Code · Conversion</span></div>
+    <div class="stat"><b>ISO 4184 · ISO 9981</b><span>Nominal reference values</span></div>
+    <div class="stat"><b>Verified example</b><span>200 / 100 / 500 mm → 1476.24 mm</span></div>
+  </div>
+</div></header>
+<main>
+  <div class="tabs">
+    <button class="active" data-tab="length">1 · Belt length</button>
+    <button data-tab="decode">2 · Decode a code</button>
+    <button data-tab="convert">3 · Li ↔ Ld</button>
+    <button data-tab="chart">Size chart</button>
+  </div>
+
+  <section class="card" id="tab-length">
+    <p class="eyebrow">Calculator 01</p>
+    <h2>Belt length from pulleys</h2>
+    <p class="formula">L ≈ 2C + (π/2)(D + d) + (D − d)² / (4C) &nbsp;·&nbsp; D and d are pitch diameters, C is centre distance, all in the same unit.</p>
+    <p class="note">This is a geometric approximation for an open belt — not the catalogue pitch / effective length of every belt. Use it for layout and to pick the nearest standard length, then confirm against the catalogue and allow take-up adjustment.</p>
+    <div class="grid">
+      <div><label>Large pulley diameter D</label><input id="D" type="number" value="200" min="1" step="any"></div>
+      <div><label>Small pulley diameter d</label><input id="d" type="number" value="100" min="1" step="any"></div>
+      <div><label>Centre distance C</label><input id="C" type="number" value="500" min="1" step="any"></div>
+      <div><label>Unit</label><select id="unit"><option value="mm">mm</option><option value="in">inch</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="reverse"> I know the belt length L — solve for centre distance C instead</label>
+    <div id="reverseBox" class="hidden"><label>Belt length L</label><input id="L_in" type="number" value="1476" min="1" step="any"></div>
+    <button class="calc" onclick="calcLength()">Calculate belt length</button>
+    <div class="result" id="lengthOut">Example: D 200 mm, d 100 mm, C 500 mm → L ≈ <b>1476.24 mm</b> (58.12 in), small-pulley wrap ≈ 168.5°.</div>
+    <p class="note">Check: pick the nearest standard belt length, then re-run in reverse mode to find the centre distance to set. Keep wrap on the small pulley above ~120° where possible.</p>
+  </section>
+
+  <section class="card hidden" id="tab-decode">
+    <p class="eyebrow">Calculator 02</p>
+    <h2>Decode a belt code</h2>
+    <p class="note">Try: <code>B52</code>, <code>A55</code>, <code>C100</code>, <code>6PK1880</code>, <code>4PK1180</code>, <code>7PK1905</code>.</p>
+    <label>Belt code (as printed on the belt)</label>
+    <input id="code" type="text" value="B52" placeholder="e.g. B52 or 6PK1880">
+    <button class="calc" onclick="decode()">Decode this code</button>
+    <div class="result" id="decodeOut"></div>
+    <p class="note">Classical V-belts (ISO 4184): the number is the inside length Li in inches. PK belts: ribs × PK × effective length Le in mm, rib pitch 3.56 mm, rib angle 40° (ISO 9981 / IS 15149). Le is the length under that marking system — some catalogues list pitch length or outside length instead, so check the marking system on the old belt / catalogue before ordering.</p>
+  </section>
+
+  <section class="card hidden" id="tab-convert">
+    <p class="eyebrow">Calculator 03</p>
+    <h2>Inside length Li ↔ Datum length Ld</h2>
+    <p class="note">Ld − Li depends on profile. The offsets below are typical values only — they differ by standard and maker (e.g. in the sources checked, A is 30–34 mm and B is 40–45 mm across makers). Always confirm against the old belt marking / catalogue.</p>
+    <div class="grid">
+      <div><label>Profile</label><select id="prof">
+        <option value="Z">Z — typical offset 22 mm</option><option value="A" selected>A — typical offset 30 mm</option>
+        <option value="B">B — typical offset 40 mm</option><option value="C">C — typical offset 58 mm</option>
+        <option value="D">D — typical offset 75 mm</option><option value="E">E — typical offset 80 mm</option>
+      </select></div>
+      <div><label>Length in mm</label><input id="lenIn" type="number" value="1321" min="1" step="any"></div>
+      <div><label>Direction</label><select id="dir"><option value="li2ld">Li → Ld</option><option value="ld2li">Ld → Li</option></select></div>
+    </div>
+    <button class="calc" onclick="convert()">Convert length</button>
+    <div class="result" id="convOut"></div>
+  </section>
+
+  <section class="card hidden" id="tab-chart">
+    <p class="eyebrow">Reference</p>
+    <h2>Classical V-belt size chart</h2>
+    <p class="note">ISO 4184 / DIN 2215 — nominal reference values. All dimensions below are nominal reference values. They are not exact for every maker: top width, height and datum width vary with the standard version, tolerances and the manufacturer's catalogue. Do not treat them as identical across all brands — check the maker's catalogue for the belt you are ordering.</p>
+    <table><tr><th>Profile</th><th>Top width × height (mm, ref.)</th><th>Datum width (mm, ref.)</th><th>Ld − Li (mm, typical ref.)</th></tr>
+    <tr><td>Z</td><td>10 × 6</td><td>8.5</td><td>22</td></tr>
+    <tr><td>A</td><td>13 × 8</td><td>11</td><td>30</td></tr>
+    <tr><td>B</td><td>17 × 11</td><td>14</td><td>40</td></tr>
+    <tr><td>C</td><td>22 × 14</td><td>19</td><td>58</td></tr>
+    <tr><td>D</td><td>32 × 19</td><td>27</td><td>75</td></tr>
+    <tr><td>E</td><td>38 × 23</td><td>32</td><td>80</td></tr></table>
+    <p class="note">D height is 19 mm in Gates catalogues and 20 mm in some ISO/DIN tables; E top width is 38 mm (Gates) / 40 mm (some DIN tables) — that is exactly why these are reference values, not a single exact size for every maker. PK: rib pitch 3.56 mm, height ~4.8–6 mm, 40° rib angle. Width of an nPK belt ≈ n × 3.56 mm — e.g. 6PK ≈ 21.36 mm.</p>
+    <p>Full guides: <a href="https://chinarealshow.com/v-belt-size-chart/">V Belt Size Chart</a> · <a href="https://chinarealshow.com/pk-belt-guide/">PK Belt Guide</a> · <a href="https://chinarealshow.com/">Realshow Belt — chinarealshow.com</a></p>
+  </section>
+</main>
+<footer><hr>
+  <p>Reference only — verify against the marking on the old belt and the pulley groove before ordering. Dimensions: ISO 4184 / DIN 2215 (classical), ISO 9981 (PK) — verify each standard version and figure against the current standard / maker catalogue before publishing.</p>
+  <p>Built by Realshow Belt, Ningbo — automotive &amp; industrial belts since 2000. Tens of thousands of belt varieties across automotive and industrial belt ranges.</p>
+</footer>
+<script>
+const PROFILES={Z:{w:10,h:6,bd:8.5,off:22},A:{w:13,h:8,bd:11,off:30},B:{w:17,h:11,bd:14,off:40},C:{w:22,h:14,bd:19,off:58},D:{w:32,h:19,bd:27,off:75},E:{w:38,h:23,bd:32,off:80}};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['length','decode','convert','chart'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));});
+document.getElementById('reverse').onchange=e=>document.getElementById('reverseBox').classList.toggle('hidden',!e.target.checked);
+function fmt(n,u){return u==='mm'?n.toFixed(2)+' mm':(n/25.4).toFixed(2)+' in';}
+function beltLength(D,d,C){return 2*C+Math.PI/2*(D+d)+(D-d)*(D-d)/(4*C);}
+function wrapAngle(D,d,C){return 180-2*Math.asin(Math.min(1,Math.abs(D-d)/(2*C)))*180/Math.PI;}
+// Numeric solve (bisection) on the same forward function, so forward(reverse(L)) = L.
+// Bounds: lo = (D+d)/2 — pulleys must not overlap, so C must be larger than this.
+//   hi starts at max(lo + 1, L/2) and is doubled at most 50 times until beltLength(hi) >= L.
+// Convergence: stop when hi - lo <= TOL (1e-6 in the input unit), at most MAX_ITER = 100
+//   iterations (bisection halves the interval each time, so ~32 iterations suffice for
+//   a 5000-unit interval at this tolerance). Returns null when there is no solution:
+//   L is at or below the minimum length at lo, hi cannot be expanded far enough, or
+//   the interval does not converge within MAX_ITER.
+const BISECTION_TOL = 1e-6, BISECTION_MAX_ITER = 100, BISECTION_MAX_EXPAND = 50;
+function solveCentre(D,d,L){
+  let lo=(D+d)/2+1e-9;
+  let hi=Math.max(lo+1, L/2);
+  if(beltLength(D,d,lo)>=L) return null; // no solution: belt too short to fit these pulleys
+  let expanded=0;
+  while(beltLength(D,d,hi)<L){
+    if(++expanded>BISECTION_MAX_EXPAND) return null;
+    hi*=2;
+  }
+  for(let i=0;i<BISECTION_MAX_ITER;i++){
+    if(hi-lo<=BISECTION_TOL) return (lo+hi)/2;
+    const mid=(lo+hi)/2;
+    if(beltLength(D,d,mid)<L) lo=mid; else hi=mid;
+  }
+  return (hi-lo<=BISECTION_TOL) ? (lo+hi)/2 : null; // did not converge
+}
+function calcLength(){
+  const u=document.getElementById('unit').value, D=+document.getElementById('D').value, d=+document.getElementById('d').value, C=+document.getElementById('C').value;
+  const out=document.getElementById('lengthOut');
+  if(!(D>0&&d>0&&C>0)){out.textContent='Please enter positive D, d and C.';return;}
+  if(document.getElementById('reverse').checked){
+    const L=+document.getElementById('L_in').value; if(!(L>0)){out.textContent='Please enter a positive belt length L.';return;}
+    const Cc=solveCentre(D,d,L);
+    if(Cc===null){out.textContent='No centre distance found for that length with these pulleys — L is too short to fit, or the solve did not converge. Check L and the pulley diameters.';return;}
+    out.innerHTML=`For L = <b>${fmt(L,u)}</b> with D ${D} ${u}, d ${d} ${u}: set centre distance C ≈ <b>${fmt(Cc,u)}</b>. Small-pulley wrap ≈ ${wrapAngle(D,d,Cc).toFixed(1)}° (at the solved C).`;
+  } else {
+    const L=beltLength(D,d,C);
+    out.innerHTML=`Belt length L ≈ <b>${fmt(L,u)}</b> (${u==='mm'?fmt(L,'in'):fmt(L*25.4,'mm')}). Small-pulley wrap ≈ <b>${wrapAngle(D,d,C).toFixed(1)}°</b>.`;
+  }
+}
+function decode(){
+  const s=document.getElementById('code').value.trim().toUpperCase(), out=document.getElementById('decodeOut');
+  let m=s.match(/^(\d+)\s*PK\s*(\d+)$/);
+  if(m){const n=+m[1], le=+m[2]; out.innerHTML=`<b>${n}PK${le}</b> — PK multi-ribbed belt: ${n} ribs × 3.56 mm pitch = <b>${(n*3.56).toFixed(2)} mm</b> wide, effective length Le <b>${le} mm</b> (${(le/25.4).toFixed(2)} in).`; return;}
+  m=s.match(/^([ZABCDE])\s*(\d+(?:\.\d+)?)$/);
+  if(m){const p=PROFILES[m[1]], liIn=+m[2], li=liIn*25.4, ld=li+p.off;
+    out.innerHTML=`<b>${m[1]}${m[2]}</b> — classical ${m[1]} profile, reference dimensions ${p.w} × ${p.h} mm, datum width ${p.bd} mm (ref.). Inside length Li <b>${liIn} in = ${li.toFixed(1)} mm</b>; datum length Ld ≈ <b>${ld.toFixed(1)} mm</b> (Li + ${p.off} mm, typical reference offset — varies by maker).`; return;}
+  out.textContent='Could not decode. Use a classical code like B52, or a PK code like 6PK1880.';
+}
+function convert(){
+  const p=PROFILES[document.getElementById('prof').value], v=+document.getElementById('lenIn').value, dir=document.getElementById('dir').value;
+  const out=document.getElementById('convOut');
+  if(!(v>0)){out.textContent='Please enter a positive length.';return;}
+  out.innerHTML=dir==='li2ld'?`Li ${v} mm → Ld ≈ <b>${(v+p.off).toFixed(1)} mm</b> (profile ${document.getElementById('prof').value}, +${p.off} mm typical reference offset — varies by maker).`:`Ld ${v} mm → Li ≈ <b>${(v-p.off).toFixed(1)} mm</b> (profile ${document.getElementById('prof').value}, −${p.off} mm typical reference offset — varies by maker).`;
+}
+decode();
+</script>
+</body>
+</html>
